@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QMA – Operations</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/operations.css" />
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">QMA<span class="logo-dot"></span></a>
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="history.html" id="nav-history">History</a></li>
+    <li><a href="login.html" class="nav-login-btn" id="nav-login">Login</a></li>
+    <li><button id="nav-logout" style="display:none;">Logout</button></li>
+    <li><span id="nav-user" style="font-size:0.85rem;color:var(--text2);padding:7px 8px;"></span></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="page-content">
+
+  <!-- OP HERO -->
+  <div class="op-hero">
+    <button class="op-back-btn" onclick="window.location.href='index.html'">← Back to Categories</button>
+    <div class="op-category-header">
+      <div class="op-category-icon-wrap"><span id="op-category-icon">📏</span></div>
+      <div>
+        <h1 class="op-category-name" id="op-category-name">Category</h1>
+        <p class="op-category-desc" id="op-category-desc">Units description</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="op-tabs-wrap">
+    <div class="op-tabs">
+      <button class="op-tab active" data-target="panel-convert">🔄 Convert</button>
+      <button class="op-tab" data-target="panel-compare">⚖️ Compare</button>
+      <button class="op-tab" data-target="panel-add">➕ Add</button>
+      <button class="op-tab" data-target="panel-subtract">➖ Subtract</button>
+      <button class="op-tab" data-target="panel-multiply">✖️ Multiply</button>
+      <button class="op-tab" data-target="panel-divide">➗ Divide</button>
+    </div>
+  </div>
+
+  <!-- PANELS -->
+  <div class="op-panels">
+
+    <!-- CONVERT -->
+    <div class="op-panel active" id="panel-convert">
+      <div class="op-card">
+        <div class="op-card-title">🔄 Unit Conversion</div>
+        <p class="op-card-desc">Enter a value and select units to convert between.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Value</label>
+            <input type="number" class="form-input" id="conv-value" placeholder="e.g. 100" />
+          </div>
+          <div class="form-arrow">→</div>
+          <div class="form-group">
+            <label class="form-label">From Unit</label>
+            <select class="form-select" id="conv-from"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">To Unit</label>
+            <select class="form-select" id="conv-to"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary" id="conv-btn" style="width:100%;">Convert</button>
+          </div>
+        </div>
+        <div class="field-error" id="conv-error"></div>
+        <div class="result-container" id="conv-result"></div>
+        <button class="save-btn" data-op="conversion">📚 Save to History</button>
+      </div>
+    </div>
+
+    <!-- COMPARE -->
+    <div class="op-panel" id="panel-compare">
+      <div class="op-card">
+        <div class="op-card-title">⚖️ Compare Quantities</div>
+        <p class="op-card-desc">Compare two quantities across different units.</p>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">First Value</label>
+            <input type="number" class="form-input" id="cmp-val1" placeholder="e.g. 5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">First Unit</label>
+            <select class="form-select" id="cmp-unit1"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Second Value</label>
+            <input type="number" class="form-input" id="cmp-val2" placeholder="e.g. 200" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Second Unit</label>
+            <select class="form-select" id="cmp-unit2"></select>
+          </div>
+        </div>
+        <div class="field-error" id="cmp-error"></div>
+        <button class="btn btn-primary" id="cmp-btn">Compare</button>
+        <div class="result-container" id="cmp-result"></div>
+        <button class="save-btn" data-op="compare">📚 Save to History</button>
+      </div>
+    </div>
+
+    <!-- ADD -->
+    <div class="op-panel" id="panel-add">
+      <div class="op-card">
+        <div class="op-card-title">➕ Add Quantities</div>
+        <p class="op-card-desc">Add two quantities and get the result in your chosen unit.</p>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">First Value</label>
+            <input type="number" class="form-input" id="add-val1" placeholder="e.g. 5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">First Unit</label>
+            <select class="form-select" id="add-unit1"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Second Value</label>
+            <input type="number" class="form-input" id="add-val2" placeholder="e.g. 200" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Second Unit</label>
+            <select class="form-select" id="add-unit2"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Output Unit</label>
+            <select class="form-select" id="add-out-unit"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary" id="add-btn" style="width:100%;">Add</button>
+          </div>
+        </div>
+        <div class="field-error" id="add-error"></div>
+        <div class="result-container" id="add-result"></div>
+        <button class="save-btn" data-op="addition">📚 Save to History</button>
+      </div>
+    </div>
+
+    <!-- SUBTRACT -->
+    <div class="op-panel" id="panel-subtract">
+      <div class="op-card">
+        <div class="op-card-title">➖ Subtract Quantities</div>
+        <p class="op-card-desc">Subtract one quantity from another across different units.</p>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">First Value</label>
+            <input type="number" class="form-input" id="sub-val1" placeholder="e.g. 10" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">First Unit</label>
+            <select class="form-select" id="sub-unit1"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Second Value</label>
+            <input type="number" class="form-input" id="sub-val2" placeholder="e.g. 300" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Second Unit</label>
+            <select class="form-select" id="sub-unit2"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Output Unit</label>
+            <select class="form-select" id="sub-out-unit"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary" id="sub-btn" style="width:100%;">Subtract</button>
+          </div>
+        </div>
+        <div class="field-error" id="sub-error"></div>
+        <div class="result-container" id="sub-result"></div>
+        <button class="save-btn" data-op="subtraction">📚 Save to History</button>
+      </div>
+    </div>
+
+    <!-- MULTIPLY -->
+    <div class="op-panel" id="panel-multiply">
+      <div class="op-card">
+        <div class="op-card-title">✖️ Multiply Quantity</div>
+        <p class="op-card-desc">Multiply a quantity by a number and get the result in your chosen unit.</p>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Value</label>
+            <input type="number" class="form-input" id="mul-val1" placeholder="e.g. 5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit</label>
+            <select class="form-select" id="mul-unit1"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Multiply By</label>
+            <input type="number" class="form-input" id="mul-factor" placeholder="e.g. 3" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Output Unit</label>
+            <select class="form-select" id="mul-out-unit"></select>
+          </div>
+        </div>
+        <div class="field-error" id="mul-error"></div>
+        <button class="btn btn-primary" id="mul-btn">Multiply</button>
+        <div class="result-container" id="mul-result"></div>
+        <button class="save-btn" data-op="multiply">📚 Save to History</button>
+      </div>
+    </div>
+
+    <!-- DIVIDE -->
+    <div class="op-panel" id="panel-divide">
+      <div class="op-card">
+        <div class="op-card-title">➗ Divide Quantity</div>
+        <p class="op-card-desc">Divide a quantity by a number and get the result in your chosen unit.</p>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Value</label>
+            <input type="number" class="form-input" id="div-val1" placeholder="e.g. 100" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit</label>
+            <select class="form-select" id="div-unit1"></select>
+          </div>
+        </div>
+        <div class="form-row-equal">
+          <div class="form-group">
+            <label class="form-label">Divide By</label>
+            <input type="number" class="form-input" id="div-factor" placeholder="e.g. 4" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Output Unit</label>
+            <select class="form-select" id="div-out-unit"></select>
+          </div>
+        </div>
+        <div class="field-error" id="div-error"></div>
+        <button class="btn btn-primary" id="div-btn">Divide</button>
+        <div class="result-container" id="div-result"></div>
+        <button class="save-btn" data-op="divide">📚 Save to History</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script src="js/operations.js"></script>
+</body>
+</html>

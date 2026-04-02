@@ -1,0 +1,81 @@
+/* =============================================
+   QMA - history.css | White Theme
+   ============================================= */
+
+.history-hero {
+  background: linear-gradient(135deg, #faf5ff 0%, #fce7f3 50%, #e0f2fe 100%);
+  border-bottom: 1px solid var(--border); padding: 56px 6% 40px;
+  position: relative; overflow: hidden;
+}
+.history-hero::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.10) 0%, transparent 70%);
+}
+.history-hero-inner {
+  max-width: 900px; margin: 0 auto;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px; position: relative; z-index: 1;
+}
+.history-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900;
+  letter-spacing: -1px; color: var(--text);
+}
+.history-user { font-size: 0.92rem; color: var(--text2); margin-top: 5px; font-weight: 600; }
+.history-controls {
+  max-width: 900px; margin: 32px auto 0; padding: 0 6%;
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+}
+.history-controls .search-input { max-width: 300px; }
+.history-select {
+  padding: 13px 16px; background: #fff; border: 1.5px solid var(--border2);
+  border-radius: var(--radius-sm); font-family: var(--font-body);
+  font-size: 0.9rem; color: var(--text); outline: none; cursor: pointer;
+  transition: all var(--transition); font-weight: 600;
+}
+.history-select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); }
+.history-count { margin-left: auto; font-size: 0.85rem; color: var(--text3); font-weight: 700; }
+.history-list {
+  max-width: 900px; margin: 28px auto; padding: 0 6%;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.history-card {
+  background: #fff; border: 1.5px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: all var(--transition); box-shadow: var(--shadow-sm);
+  animation: fadeUp 0.4s both;
+}
+.history-card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: var(--shadow); }
+.history-card-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.history-op-badge {
+  font-size: 0.78rem; font-weight: 800; padding: 4px 13px;
+  border-radius: 100px; letter-spacing: 0.4px;
+}
+.history-category { font-size: 0.88rem; font-weight: 700; color: var(--text2); }
+.history-delete-btn {
+  margin-left: auto; background: none; border: none; color: var(--text3);
+  cursor: pointer; font-size: 0.9rem; padding: 4px 8px; border-radius: 6px;
+  transition: all var(--transition); font-weight: 700;
+}
+.history-delete-btn:hover { background: #fef2f2; color: var(--danger); }
+.history-card-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.history-input, .history-result { font-size: 0.9rem; color: var(--text2); }
+.history-result { font-size: 0.95rem; color: var(--text); }
+.label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text3); margin-right: 6px; }
+.history-card-footer {
+  padding: 10px 20px; border-top: 1px solid var(--border); background: var(--bg2);
+}
+.history-time { font-size: 0.78rem; color: var(--text3); font-weight: 600; }
+.history-actions-bar {
+  max-width: 900px; margin: 0 auto; padding: 0 6% 48px; display: flex; justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .history-controls { flex-direction: column; align-items: stretch; }
+  .history-controls .search-input { max-width: 100%; }
+  .history-count { margin-left: 0; }
+}

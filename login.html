@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QMA – Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+<div id="toast-container"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">QMA<span class="logo-dot"></span></a>
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="signup.html">Sign Up</a></li>
+    <li><button id="theme-toggle" title="Toggle theme">☀️</button></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="auth-bg"></div>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">QMA<span class="logo-dot"></span></div>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Log in to access your operation history and saved results.</p>
+
+    <form class="auth-form" id="login-form" novalidate>
+      <div>
+        <div class="auth-input-wrap">
+          <input type="email" class="auth-input" id="login-email" placeholder="Email address" autocomplete="email" />
+        </div>
+        <div class="field-error" id="lemail-error"></div>
+      </div>
+      <div>
+        <div class="auth-input-wrap">
+          <input type="password" class="auth-input" id="login-password" placeholder="Password" autocomplete="current-password" />
+          <button type="button" class="pw-toggle" onclick="togglePassword('login-password', this)">👁️</button>
+        </div>
+        <div class="field-error" id="lpassword-error"></div>
+      </div>
+      <button type="submit" class="auth-btn">Login →</button>
+    </form>
+
+    <p class="auth-link" style="margin-top:20px;">
+      Don't have an account? <a href="signup.html">Sign Up</a>
+    </p>
+
+    <!-- Demo hint -->
+    <div style="margin-top:24px;padding:14px;background:var(--bg);border:1px solid var(--border2);border-radius:10px;font-size:0.82rem;color:var(--text3);line-height:1.6;">
+      <strong style="color:var(--text2);">Demo hint:</strong> Create an account via Sign Up, then log in with those credentials.
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (isLoggedIn()) { window.location.href = "history.html"; }
+    document.getElementById("login-form").addEventListener("submit", handleLogin);
+  });
+</script>
+</body>
+</html>

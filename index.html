@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QMA – Quantity Measurement Application</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">QMA<span class="logo-dot"></span></a>
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="history.html" id="nav-history">History</a></li>
+    <li><a href="login.html" class="nav-login-btn" id="nav-login">Login</a></li>
+    <li><button id="nav-logout" style="display:none;">Logout</button></li>
+    <li><span id="nav-user" style="font-size:0.85rem;color:var(--text2);padding:7px 8px;"></span></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="page-content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-orb1"></div>
+    <div class="hero-orb2"></div>
+    <div class="hero-orb3"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span>⚡</span> Precision Unit Operations — All in One Place</div>
+      <h1 class="hero-title">
+        Quantity<br><span class="gradient-text">Measurement</span>
+      </h1>
+      <p class="hero-subtitle">
+        Convert, compare, add, subtract, multiply and divide across measurement units with professional precision.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="explore-btn">Explore Units →</button>
+        <a href="history.html" class="btn btn-secondary">View History</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num"><span class="counter" data-target="4" data-suffix="">0</span></div>
+          <div class="stat-label">Categories</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num"><span class="counter" data-target="22" data-suffix="+">0+</span></div>
+          <div class="stat-label">Unit Types</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num"><span class="counter" data-target="6" data-suffix="">0</span></div>
+          <div class="stat-label">Operations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num"><span class="counter" data-target="100" data-suffix="%">0%</span></div>
+          <div class="stat-label">Free</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES — directly below hero -->
+  <section class="section categories-section" id="categories-section">
+    <div class="section-header">
+      <span class="section-label">Browse All</span>
+      <h2 class="section-title">Measurement Categories</h2>
+      <p class="section-subtitle">Pick a category to start working with units.</p>
+    </div>
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="category-search" placeholder="Search categories..." />
+    </div>
+    <div class="categories-grid" id="categories-grid"></div>
+  </section>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
