@@ -1,0 +1,9 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc","strict": false,"skipLibCheck": true,
+    "isolatedModules": true,"experimentalDecorators": true,
+    "target": "ES2022","module": "ES2022","moduleResolution": "bundler",
+    "useDefineForClassFields": false,"lib": ["ES2022", "dom"]
+  }
+}
